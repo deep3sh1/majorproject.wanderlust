@@ -28,7 +28,9 @@
     display: flex;
     align-items:center;
      justify-content: center;
+     gap: 1rem;
 }
+
 
 .f-info-social, .brand-name {
     width: 100%;
@@ -95,10 +97,7 @@
     border: none !important;
 }
 
-/* show image */
-.show-image{
-    width:120% !important;
-}
+
 
 .card{
     border: none !important;
@@ -120,3 +119,9 @@
     margin-top: 10px;
   }
 
+
+.show-image{
+height:420px;
+width: 100%;
+object-fit:cover;
+}

@@ -11,8 +11,12 @@ const listingSchema = new Schema({
     },
     url: {
       type: String,
-    },
+      default : "https://unsplash.com/photos/white-and-red-house-near-lake-and-green-trees-during-daytime-RlQ29vvbU2Q",
+      set: (v) => 
+      v === "" ? "https://unsplash.com/photos/white-and-red-house-near-lake-and-green-trees-during-daytime-RlQ29vvbU2Q": v,
   },
+    },
+    
   price: Number,
   location: String,
   country: String,
@@ -26,8 +30,8 @@ const listingSchema = new Schema({
   },
   geometry :{
     type: {
-      type: String, // Don't do `{ location: { type: String } }`
-      enum: ['Point'], // 'location.type' must be 'Point'
+      type: String, 
+      enum: ['Point'], 
       required: true
     },
     coordinates: {
