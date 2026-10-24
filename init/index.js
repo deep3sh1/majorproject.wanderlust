@@ -23,6 +23,10 @@ const initDB = async () => {
   initdata.data = initdata.data.map((obj) => ({
     ...obj,
     owner: "68f5fc77420941e0b2885331", // add the owner field
+    geometry: obj.geometry || {
+      type: "Point",
+      coordinates: [77.2090, 28.6139],
+    },
   }));
 
   await Listing.insertMany(initdata.data);

@@ -1,118 +1,107 @@
-```ejs
 <% layout("layouts/boilerplate") %>
 
-<div class="container mt-5">
-  <div class="row justify-content-center">
+<div class="row justify-content-center my-3 my-md-4">
+  <div class="col-12 col-md-10 col-lg-8">
+    <div class="card shadow-sm border rounded-4 bg-white">
+      <div class="card-body p-3 p-sm-4 p-md-5">
 
-    <div class="col-lg-8">
+        <h3 class="mb-4 text-center fw-bold">Edit Listing</h3>
 
-      <div class="card shadow-lg border-0">
-        <div class="card-body p-4">
+        <form method="post"
+              action="/listings/<%= listing._id %>?_method=PUT"
+              novalidate
+              class="needs-validation"
+              enctype="multipart/form-data">
 
-          <h3 class="mb-4 text-center">Edit Listing</h3>
+          <!-- Title -->
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Title</label>
+            <input
+              name="listing[title]"
+              value="<%= listing.title %>"
+              type="text"
+              class="form-control form-control-lg"
+              required>
+            <div class="valid-feedback">Title looks good</div>
+          </div>
 
-          <form method="post"
-                action="/listings/<%= listing._id %>?_method=PUT"
-                novalidate
-                class="needs-validation"
-                enctype="multipart/form-data">
+          <!-- Description -->
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Description</label>
+            <textarea
+              name="listing[description]"
+              class="form-control"
+              rows="4"
+              required><%= listing.description %></textarea>
+            <div class="invalid-feedback">Please enter a short description</div>
+          </div>
 
-            <!-- Title -->
-            <div class="mb-3">
-              <label class="form-label fw-semibold">Title</label>
-              <input
-                name="listing[title]"
-                value="<%= listing.title %>"
-                type="text"
-                class="form-control form-control-lg"
-                required>
-              <div class="valid-feedback">Title looks good</div>
-            </div>
-
-            <!-- Description -->
-            <div class="mb-3">
-              <label class="form-label fw-semibold">Description</label>
-              <textarea
-                name="listing[description]"
-                class="form-control"
-                rows="4"
-                required><%= listing.description %></textarea>
-              <div class="invalid-feedback">Please enter a short description</div>
-            </div>
-
-            <!-- Current Image -->
-            <div class="mb-3">
-              <label class="form-label fw-semibold">Current Image</label>
-              <br>
+          <!-- Current Image -->
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Current Image</label>
+            <div>
               <img
                 src="<%= listing.image.url %>"
                 alt="listing-image"
-                class="img-fluid rounded mb-2"
-                style="max-width:300px;">
+                class="img-fluid rounded shadow-sm mb-2"
+                style="max-width: 100%; width: 280px; height: 180px; object-fit: cover;">
             </div>
+          </div>
 
-            <!-- Upload New Image -->
-            <div class="mb-3">
-              <label class="form-label fw-semibold">Upload New Image</label>
+          <!-- Upload New Image -->
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Upload New Image</label>
+            <input
+              name="listing[image]"
+              type="file"
+              class="form-control">
+          </div>
+
+          <!-- Price + Country -->
+          <div class="row">
+            <div class="col-12 col-sm-5 mb-3">
+              <label class="form-label fw-semibold">Price</label>
               <input
-                name="listing[image]"
-                type="file"
-                class="form-control">
+                name="listing[price]"
+                value="<%= listing.price %>"
+                class="form-control"
+                type="number"
+                required>
+              <div class="invalid-feedback">Price should be valid</div>
             </div>
 
-            <!-- Price + Country -->
-            <div class="row">
-
-              <div class="col-md-4 mb-3">
-                <label class="form-label fw-semibold">Price</label>
-                <input
-                  name="listing[price]"
-                  value="<%= listing.price %>"
-                  class="form-control"
-                  type="number"
-                  required>
-                <div class="invalid-feedback">Price should be valid</div>
-              </div>
-
-              <div class="col-md-8 mb-3">
-                <label class="form-label fw-semibold">Country</label>
-                <input
-                  name="listing[country]"
-                  value="<%= listing.country %>"
-                  class="form-control"
-                  required>
-                <div class="invalid-feedback">Country name should be valid</div>
-              </div>
-
-            </div>
-
-            <!-- Location -->
-            <div class="mb-4">
-              <label class="form-label fw-semibold">Location</label>
+            <div class="col-12 col-sm-7 mb-3">
+              <label class="form-label fw-semibold">Country</label>
               <input
-                name="listing[location]"
-                value="<%= listing.location %>"
+                name="listing[country]"
+                value="<%= listing.country %>"
                 class="form-control"
                 required>
-              <div class="invalid-feedback">Location should be valid</div>
+              <div class="invalid-feedback">Country name should be valid</div>
             </div>
+          </div>
 
-            <!-- Button -->
-            <div class="d-grid">
-              <button class="btn btn-dark btn-lg edit-btn">
-                Edit Listing
-              </button>
-            </div>
+          <!-- Location -->
+          <div class="mb-4">
+            <label class="form-label fw-semibold">Location</label>
+            <input
+              name="listing[location]"
+              value="<%= listing.location %>"
+              class="form-control"
+              required>
+            <div class="invalid-feedback">Location should be valid</div>
+          </div>
 
-          </form>
+          <!-- Button -->
+          <div class="d-grid">
+            <button class="btn btn-dark btn-lg edit-btn py-2">
+              Save Changes
+            </button>
+          </div>
 
-        </div>
+        </form>
+
       </div>
-
     </div>
-
   </div>
 </div>
-
-<script src="/js/script.js"></script>
-```

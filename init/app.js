@@ -27,7 +27,8 @@ const reviewRoutes = require("./route/reviews.js");
 const userRoutes = require("./route/users.js");
 
 
-const dbURL = process.env.ATLASDB_URL;
+const dbURL = process.env.ATLASDB_URL || "mongodb://127.0.0.1:27017/wanderlust";
+const secret = process.env.SECRET || "mysupersecretstring";
 
 // ----------------------
 // DATABASE CONNECTION
@@ -57,7 +58,7 @@ app.use(express.static(path.join(__dirname, "public")));
 const store = MongoStore.create({
   mongoUrl: dbURL,
   crypto: {
-    secret: process.env.SECRET,
+    secret: secret,
   },
   touchAfter: 24 * 3600,
 });
@@ -72,7 +73,7 @@ store.on("error", () => {
 // ----------------------
 const sessionOptions = {
   store,
-  secret: process.env.SECRET,
+  secret: secret,
   resave: false,
   saveUninitialized: true,
   cookie: {

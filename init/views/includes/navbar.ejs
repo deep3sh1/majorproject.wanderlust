@@ -1,69 +1,52 @@
 <nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
-  <div class="container-fluid">
-
-    <!-- <a class="navbar-brand" href="/listings"><i class="fa-regular fa-compass"></i></a> -->
-    <a class="navbar-brand d-flex align-items-center gap-2 fw-bold fs-4" href="/listings"> <i
-        class="fa-regular fa-compass"></i> HavenHub </a>
-
+  <div class="container-fluid px-2 px-sm-3 px-md-4">
+    <a class="navbar-brand d-flex align-items-center gap-2 fw-bold fs-4" href="/listings">
+      <i class="fa-regular fa-compass"></i>
+      <span>HavenHub</span>
+    </a>
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup"
       aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
 
-
     <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
-
-
-      <div class="navbar-nav">
-        <a class="btn btn-outline-dark rounded-pill px-3 me-2" href="/listings">
+      <div class="navbar-nav me-auto mb-2 mb-md-0">
+        <a class="btn btn-outline-dark rounded-pill px-3 mt-2 mt-md-0 me-md-2" href="/listings">
           Home
         </a>
       </div>
 
-      <form class="d-none d-md-flex ms-auto" role="search"
-        style="width: 340px; border: 1px solid #ddd; border-radius: 40px; padding: 6px 14px; align-items: center;  background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
-        <input class="form-control border-0 shadow-none" type="search" placeholder="Search destinations" name="query"
-          aria-label="Search" style="font-size: 0.9rem; padding: 4px 10px; flex: 1;">
-        <button class="btn text-white" type="submit"
-          style="background-color: #ff385c; border-radius: 50%; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;">
+      <!-- Search Bar (Responsive on both desktop and mobile) -->
+      <form class="navbar-search d-flex my-2 my-md-0 mx-md-auto" role="search" action="/listings" method="GET">
+        <input class="form-control border-0 shadow-none bg-transparent" type="search" placeholder="Search destinations" name="query"
+          aria-label="Search">
+        <button class="btn text-white" type="submit" aria-label="Search Button">
           <i class="fa-solid fa-magnifying-glass"></i>
         </button>
       </form>
 
-
-      <div class="navbar-nav ms-auto d-flex align-items-center gap-2">
-
-        <a class="btn btn-outline-dark rounded-pill px-3" href="/listings/new">
-          become a host
+      <!-- User Nav Actions -->
+      <div class="navbar-nav ms-auto d-flex flex-column flex-md-row align-items-stretch align-items-md-center gap-2 mt-2 mt-md-0">
+        <a class="btn btn-outline-dark rounded-pill px-3 text-nowrap" href="/listings/new">
+          Become a host
         </a>
 
         <% if (!currUser) { %>
-          <a class="btn btn-outline-dark rounded-pill px-3" href="/signup">
+          <a class="btn btn-outline-dark rounded-pill px-3 text-nowrap" href="/signup">
             Sign up
           </a>
-
-          <a class="btn btn-outline-dark rounded-pill px-3" href="/login">
+          <a class="btn btn-outline-dark rounded-pill px-3 text-nowrap" href="/login">
             Log in
           </a>
-          <% } %>
+        <% } %>
 
-            <% if (currUser) { %>
-              <a class="btn btn-danger rounded-pill px-3" href="/logout">
-                Logout
-              </a>
-              <% } %>
-
+        <% if (currUser) { %>
+          <a class="btn btn-danger rounded-pill px-3 text-nowrap" href="/logout">
+            Logout
+          </a>
+        <% } %>
       </div>
     </div>
   </div>
 </nav>
-
-
-<style>
-  @media (max-width: 768px) {
-    form[role="search"] {
-      display: none !important;
-    }
-  }
-</style>

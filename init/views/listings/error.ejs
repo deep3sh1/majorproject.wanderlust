@@ -1,15 +1,16 @@
+<% layout("layouts/boilerplate") %>
 
-<%= layout("/layouts/boilerplate") %>
-
-
-<div class="row mt-3">
-  <div class="alert alert-danger col-6 offset-3 py-2 d-flex align-items-center" role="alert">
-    <svg class="bi flex-shrink-0 me-2" role="img" aria-label="Danger:" width="20" height="20">
-      <use xlink:href="#exclamation-triangle-fill"/>
-    </svg>
-    <div>
-      <h6 class="mb-0"><%= err.message %></h6>
-    
+<div class="row justify-content-center my-4 my-md-5">
+  <div class="col-12 col-sm-10 col-md-8 col-lg-6">
+    <div class="alert alert-danger py-3 px-4 d-flex align-items-center shadow-sm rounded-3" role="alert">
+      <i class="fa-solid fa-triangle-exclamation me-3 fs-4 flex-shrink-0"></i>
+      <div>
+        <h5 class="alert-heading mb-1 fw-bold">Error</h5>
+        <p class="mb-0"><%= err.message %></p>
+      </div>
+    </div>
+    <div class="text-center mt-3">
+      <a href="/listings" class="btn btn-outline-dark rounded-pill px-4">Back to Home</a>
     </div>
   </div>
 </div>

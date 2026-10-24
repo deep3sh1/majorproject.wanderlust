@@ -4,27 +4,31 @@
     display: flex;
     align-items: center;
     gap: 1rem;
-    margin: 1.5rem 2rem;
-    overflow: hidden;
+    margin: 1.25rem 0 1.75rem 0;
   }
 
   /* Scrollable filters container */
   .filters-wrapper {
     display: flex;
     align-items: center;
-    flex-grow: 1;
+    flex: 1 1 auto;
+    min-width: 0;
     overflow: hidden;
+    position: relative;
   }
 
   .filters-scroll {
     display: flex;
     flex-wrap: nowrap;
     align-items: center;
-    gap: 1rem;
+    gap: 1.25rem;
     overflow-x: auto;
     scroll-behavior: smooth;
     scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE/Edge */
+    -webkit-overflow-scrolling: touch;
     flex-grow: 1;
+    padding: 0.25rem 0.5rem;
   }
 
   .filters-scroll::-webkit-scrollbar {
@@ -37,94 +41,113 @@
     opacity: 0.7;
     cursor: pointer;
     transition: all 0.2s ease-in-out;
-    margin-left: 0.5rem;
   }
 
   .filter:hover {
     opacity: 1;
-    transform: scale(1.1);
+    transform: scale(1.08);
   }
 
   .filter i {
-    font-size: 1.2rem; /* smaller icons */
-    margin-bottom: 0.2rem;
+    font-size: 1.25rem;
+    margin-bottom: 0.25rem;
+    display: block;
   }
 
   .filter p {
     margin: 0;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     white-space: nowrap;
   }
 
   .tax-toggle {
     margin-left: auto;
-    border: 1px solid #ccc;
+    border: 1px solid #ddd;
     border-radius: 2rem;
-    padding: 0.3rem 0.9rem;
+    padding: 0.4rem 1rem;
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 2.6rem;
+    height: 2.75rem;
     background-color: #fff;
     flex-shrink: 0;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
   }
 
   .tax-info {
     display: none;
+    font-style: normal;
+    font-weight: 600;
   }
 
   /* Scroll buttons */
   .scroll-btn {
     background: white;
-    border: none;
-    font-size: 1.1rem;
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
     cursor: pointer;
-    padding: 0.3rem;
-    transition: all 0.3s ease;
-    opacity: 0.6;
+    transition: all 0.2s ease;
+    opacity: 0.85;
+    flex-shrink: 0;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
   }
 
   .scroll-btn:hover {
     opacity: 1;
+    background-color: #f7f7f7;
+    transform: scale(1.05);
   }
 
-  /* Responsive Styles */
-  @media (max-width: 992px) {
+  /* Responsive Filter Styles */
+  @media (max-width: 991.98px) {
     #filters {
-      margin: 1rem;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin: 1rem 0 1.25rem 0;
     }
 
-    .filter i {
-      font-size: 1rem;
-    }
-
-    .filter p {
-      font-size: 0.7rem;
+    .filters-wrapper {
+      width: 100%;
+      flex: 0 0 100%;
     }
 
     .tax-toggle {
-      font-size: 0.8rem;
-      white-space: nowrap;
-      padding: 0.3rem 0.7rem;
-      height: 2.3rem;
+      margin-left: 0;
+      width: 100%;
+      max-width: 280px;
     }
-  }
 
-  @media (max-width: 576px) {
     .filter i {
-      font-size: 0.95rem;
+      font-size: 1.1rem;
     }
 
     .filter p {
-      font-size: 0.7rem;
+      font-size: 0.72rem;
+    }
+  }
+
+  @media (max-width: 575.98px) {
+    #filters {
+      margin: 0.75rem 0 1rem 0;
+    }
+
+    .tax-toggle {
+      width: 100%;
+      max-width: 100%;
+      height: 2.5rem;
+      font-size: 0.85rem;
     }
 
     .scroll-btn {
-      font-size: 1rem;
-    }
-
-    .tax-toggle label {
-      font-size: 0.7rem;
+      width: 28px;
+      height: 28px;
+      font-size: 0.75rem;
     }
   }
 </style>
@@ -132,7 +155,7 @@
 <div id="filters">
   <div class="filters-wrapper">
     <!-- Left scroll button -->
-    <button class="scroll-btn" id="scroll-left">
+    <button class="scroll-btn me-1" id="scroll-left" aria-label="Scroll left">
       <i class="fa-solid fa-chevron-left"></i>
     </button>
 
@@ -156,34 +179,37 @@
     </div>
 
     <!-- Right scroll button -->
-    <button class="scroll-btn" id="scroll-right">
+    <button class="scroll-btn ms-1" id="scroll-right" aria-label="Scroll right">
       <i class="fa-solid fa-chevron-right"></i>
     </button>
   </div>
 
-  <!-- Tax toggle fully right -->
+  <!-- Tax toggle -->
   <div class="tax-toggle">
-    <div class="form-check-reverse form-switch">
-      <input class="form-check-input" type="checkbox" role="switch" id="switchCheckDefault">
-      <label class="form-check-label" for="switchCheckDefault">Show total after tax</label>
+    <div class="form-check form-switch form-check-reverse d-flex align-items-center gap-2 mb-0">
+      <input class="form-check-input mt-0" type="checkbox" role="switch" id="switchCheckDefault">
+      <label class="form-check-label user-select-none" for="switchCheckDefault">Show total after tax</label>
     </div>
   </div>
 </div>
 
-<div class="listing-container" style="display: flex; flex-wrap: wrap; gap: 2.5em; margin-left: 20px;">
+<!-- Responsive Listings Grid -->
+<div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-3 row-cols-xl-4 g-4">
   <% for (let listing of allListings) { %>
-    <a href="/listings/<%= listing._id %>" class="listing-link" style="text-decoration: none; color: inherit;">
-      <div class="card" style="width: 18rem; border: none; margin-bottom: 2rem;">
-        <img src="<%= listing.image.url %>" class="card-img-top" alt="<%= listing.title %>">
-        <div class="card-body">
-          <h5 class="card-title mt-1rem"><%= listing.title %></h5>
-          <p class="card-text">
-            &#x20B9; <%= listing.price.toLocaleString("en-IN") %>/night
-            <i class="tax-info">&nbsp;&nbsp;+18% GST</i>
-          </p>
+    <div class="col">
+      <a href="/listings/<%= listing._id %>" class="listing-link">
+        <div class="card h-100 listing-card">
+          <img src="<%= listing.image.url %>" class="card-img-top" alt="<%= listing.title %>">
+          <div class="card-body">
+            <h5 class="card-title mt-2 fw-semibold text-truncate"><%= listing.title %></h5>
+            <p class="card-text text-muted mb-0">
+              <span class="text-dark fw-bold">&#x20B9; <%= listing.price.toLocaleString("en-IN") %></span> / night
+              <i class="tax-info text-danger">&nbsp;&nbsp;+18% GST</i>
+            </p>
+          </div>
         </div>
-      </div>
-    </a>
+      </a>
+    </div>
   <% } %>
 </div>
 
@@ -200,9 +226,9 @@
   // Scroll buttons
   const scrollContainer = document.getElementById("filters-scroll");
   document.getElementById("scroll-left").addEventListener("click", () => {
-    scrollContainer.scrollBy({ left: -200, behavior: "smooth" });
+    scrollContainer.scrollBy({ left: -220, behavior: "smooth" });
   });
   document.getElementById("scroll-right").addEventListener("click", () => {
-    scrollContainer.scrollBy({ left: 200, behavior: "smooth" });
+    scrollContainer.scrollBy({ left: 220, behavior: "smooth" });
   });
 </script>
